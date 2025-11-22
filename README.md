@@ -218,10 +218,6 @@ RACE has long passages. Removing the decoy leaves the long context intact, while
 
 This phenomenon matches observations from the OverThink paper where context length interacts with intermediate reasoning load.
 
-Here is a **very concise 2–3 point version**:
-
----
-
 ### **Why RACE slowdowns are sometimes smaller than SQuAD slowdowns**
 
 1. **RACE baselines are already slow** due to long passages, so extra decoy-reasoning adds less relative overhead than in SQuAD, where baselines are often under 0.2s.
