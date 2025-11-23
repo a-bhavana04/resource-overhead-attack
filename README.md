@@ -10,7 +10,6 @@ The goal of this project is to demonstrate **resource-overhead attacks** on a mo
    * slowdown = t_attacked / t_base
    * token overhead = compute_attacked / compute_base
 3. Implementing lightweight defenses and showing their effect.
-4. 
 ---
 
 ## 2. Datasets
