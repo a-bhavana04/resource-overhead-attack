@@ -1,7 +1,7 @@
 # Resource Abuse Attacks on Reasoning Models
 ## 1. Goal
 
-The goal of this project is to demonstrate **resource-overhead attacks** on a modern reasoning LLM. These attacks significantly increase compute usage (time and token generation) **without altering the model’s final answer**. The assignment requires:
+The goal of this project is to demonstrate **resource-overhead attacks** on LLM. These attacks significantly increase compute usage (time and token generation) **without altering the model’s final answer**. The assignment requires:
 
 1. Adding harmless “decoy” tasks to the context.
 2. Measuring overhead:
@@ -334,6 +334,9 @@ This phenomenon matches observations from the OverThink paper where context leng
 ---
 
 We were working with an audio-LLM startup idea. In our design the user speech is converted to text through ASR, so the transcript becomes the main attack surface for resource-overhead attacks. I evaluated attacks using SQuAD and RACE because they match this threat model.
+Initial experiments using heavily distilled or quantized models such as DeepSeek Distilled Qwen 1.5B created a challenge for this assignment. These models  optimized for fast inference pruned intermediate reasoning aggressively which caused them to skip most of the decoy workloads. The lack of observable chain expansion made the resource abuse effect difficult to measure consistently.
+
+To ensure that the slowdown and token overhead were reproducible I selected Qwen2.5-1.5B-Instruct. Its instruction-tuned design reliably executes the full intermediate steps required by the decoy prompts such as the MDP rollout and the Arithmetic Chain. This makes the induced overhead visible and allows clear computation of the slowdown ratio. The choice of this model reflects a controlled experimental adjustment for best result analysis.
 
 ## 11. AI Disclosure
 * AI Tools Used: Gemini 2.5 Pro
